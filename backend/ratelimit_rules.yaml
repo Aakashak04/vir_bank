@@ -1,0 +1,36 @@
+rules:
+  - name: global_rate_limit
+    scope: global
+    capacity: 10000
+    refill_rate: 100.0  # 100 requests per second globally
+    action_on_breach: throttle
+    description: Global rate limit for all requests
+
+  - name: per_ip_limit
+    scope: per_ip
+    capacity: 100
+    refill_rate: 10.0  # 10 requests per second per IP
+    action_on_breach: throttle
+    description: Per-IP rate limit to prevent abuse
+
+  - name: per_account_limit
+    scope: per_account
+    capacity: 500
+    refill_rate: 50.0  # 50 requests per second per account
+    action_on_breach: throttle
+    description: Per-account rate limit
+
+  - name: per_endpoint_limit
+    scope: per_endpoint
+    capacity: 200
+    refill_rate: 20.0  # 20 requests per second per endpoint
+    action_on_breach: throttle
+    description: Per-endpoint rate limit
+
+  - name: strict_ip_limit
+    scope: per_ip
+    capacity: 50
+    refill_rate: 5.0  # 5 requests per second - stricter limit
+    action_on_breach: block
+    description: Stricter per-IP limit that blocks instead of throttles
+

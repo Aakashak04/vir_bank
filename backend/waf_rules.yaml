@@ -1,0 +1,43 @@
+rules:
+  - name: sql_union_select
+    pattern: "union\\s+select"
+    category: sqli
+    severity: high
+    description: SQL UNION SELECT injection attempt
+
+  - name: sql_or_1_equals_1
+    pattern: "or\\s+1\\s*=\\s*1"
+    category: sqli
+    severity: high
+    description: SQL OR 1=1 injection attempt
+
+  - name: sql_single_quote_or
+    pattern: "'\\s*or\\s*'1'\\s*=\\s*'1"
+    category: sqli
+    severity: high
+    description: SQL single quote OR injection
+
+  - name: sql_sleep
+    pattern: "sleep\\s*\\("
+    category: sqli
+    severity: medium
+    description: SQL SLEEP function (time-based injection)
+
+  - name: xss_script_tag
+    pattern: "<script"
+    category: xss
+    severity: high
+    description: XSS script tag injection
+
+  - name: xss_javascript_protocol
+    pattern: "javascript:"
+    category: xss
+    severity: high
+    description: XSS javascript: protocol
+
+  - name: xss_eval
+    pattern: "eval\\s*\\("
+    category: xss
+    severity: high
+    description: XSS eval() function
+
